@@ -6,3 +6,8 @@
 !*.md
 !.gitignore
 
+
+
+# Added by cargo
+
+/target
