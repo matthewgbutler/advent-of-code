@@ -1,0 +1,8 @@
+*
+
+!*/
+!*.rs
+!*.txt
+!*.md
+!.gitignore
+
