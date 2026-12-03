@@ -11,19 +11,19 @@ fn main() -> Result<()> {
 
     for b in reader.bytes() {
         let c: char = b? as char;
-        let waypoint = loop {
-            match waypoints.next() {
-                Some(w) if w == c => {
-                    distance += 1;
-                    break w;
-                },
-                Some(_) => {
-                    distance += 1
-                },
-                None => println!("Uh oh."),
+
+        if *waypoints.peek().unwrap() == c {
+            distance += 6;
+            continue;
+        }
+
+        loop {
+            waypoints.next();
+            distance += 1;
+            if *waypoints.peek().unwrap() == c {
+                break;
             }
         };
-        println!("Reached {}", waypoint);
     }
 
     println!("Part 1: {}", distance);
